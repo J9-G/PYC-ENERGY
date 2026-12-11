@@ -1,0 +1,179 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import Card from "../components/Card.astro";
+import heroImage from "../assets/paneles2.jpg";
+import { withBase } from "../data/siteConfig";
+
+// Datos adaptados (puedes mover estas constantes a ../data/content.ts si lo prefieres)
+const pilares = [
+  {
+    title: "Excelencia Técnica",
+    location: "Normativa RETIE",
+    description:
+      "Cada diseño, cálculo y montaje se realiza bajo estrictos estándares de calidad y cumplimiento normativo para garantizar infraestructuras seguras.",
+    iconType: "layers",
+    descKey: "nosotros.pilar1.desc",
+  },
+  {
+    title: "Compromiso Integral",
+    location: "Gestión 360°",
+    description:
+      "Acompañamos a nuestros clientes de la mano, desde la proyección y planificación inicial hasta la ejecución y certificación final del proyecto.",
+    iconType: "parachute",
+    descKey: "nosotros.pilar2.desc",
+  },
+  {
+    title: "Innovación y Eficiencia",
+    location: "Optimización Energética",
+    description:
+      "Aplicamos tecnologías y metodologías modernas para optimizar el consumo, mejorar el factor de potencia y reducir costos operativos.",
+    iconType: "crosshair",
+    descKey: "nosotros.pilar3.desc",
+  },
+] as const;
+
+const propuestaValor = {
+  title: "Más que proveedores, somos tu socio en ingeniería eléctrica.",
+  titleI18nKey: "nosotros.valor.title",
+  description:
+    "En PYC Energy nos apasiona transformar los desafíos energéticos en soluciones reales, seguras y sostenibles. Combinamos experiencia en campo con una visión moderna de la ingeniería para respaldar proyectos residenciales, comerciales e industriales.",
+  descI18nKey: "nosotros.valor.desc",
+  badgeText: "PYC ENERGY",
+  badgeI18nKey: "nosotros.valor.badge",
+  highlights: [
+    {
+      text: " · Diseño y Consultoría en Baja y Media Tensión",
+      i18nKey: "nosotros.valor.item1",
+    },
+    {
+      text: " · Cumplimiento Riguroso de Normativa Vigente",
+      i18nKey: "nosotros.valor.item2",
+    },
+    {
+      text: " · Respaldo Técnico en Todas las Etapas del Proyecto",
+      i18nKey: "nosotros.valor.item3",
+    },
+  ],
+};
+---
+
+<Layout
+  title="Nosotros"
+  description="Conoce a PYC Energy: ingeniería eléctrica, eficiencia energética y soluciones sostenibles con alto respaldo técnico."
+>
+  <Navbar />
+  <main>
+    <!-- Hero / Encabezado de Nosotros -->
+    <section class="relative overflow-hidden bg-secondary pt-14 pb-16 text-secondary-content sm:pt-20 sm:pb-24">
+      <div class="absolute inset-0">
+        <img
+          src={heroImage.src}
+          alt=""
+          class="h-full w-full object-cover opacity-30"
+          aria-hidden="true"
+        />
+        <div class="absolute inset-0 bg-secondary/75"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <span
+          data-i18n="nosotros.hero.label"
+          class="mb-6 block text-[10px] font-bold uppercase tracking-[0.5em] text-brand-gold"
+        >
+          Quiénes somos
+        </span>
+        <h1
+          data-i18n-html="nosotros.hero.title"
+          class="mb-6 text-4xl sm:mb-8 sm:text-6xl md:text-7xl"
+          set:html={'Energía que impulsa <span class="text-brand-gold">P&C</span>'}
+        />
+        <div class="mx-auto mb-8 h-0.5 w-16 bg-brand-gold"></div>
+        <p
+          data-i18n="nosotros.hero.description"
+          class="mx-auto max-w-3xl text-base leading-relaxed text-secondary-content/85 sm:text-lg"
+        >
+          Conectamos la ingeniería avanzada con la seguridad, normativa y eficiencia que tu proyecto necesita para operar al máximo rendimiento.
+        </p>
+        <a
+          href={withBase("/servicios")}
+          data-i18n="nosotros.hero.cta"
+          class="mt-8 inline-flex items-center justify-center border border-brand-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-gold transition-colors hover:bg-brand-gold hover:text-secondary"
+        >
+          Conoce nuestros servicios
+        </a>
+      </div>
+    </section>
+
+    <!-- Sección de Pilares y Propuesta de Valor -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-10 reveal ml-10">
+        <h2 data-i18n-html="nosotros.pilares.title" class="text-4xl mb-6">
+          Nuestros <span class="text-accent">Pilares</span>
+        </h2>
+      </div>
+
+      <!-- Grid de Tarjetas (Pilares) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {
+          pilares.map((pilar, i) => (
+            <div class={`reveal delay-${(i + 1) * 100}`}>
+              <Card
+                title={pilar.title}
+                location={pilar.location}
+                description={pilar.description}
+                iconType={pilar.iconType}
+                descKey={pilar.descKey}
+              />
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Bloque Destacado (Propuesta de Valor / Nuestra Historia) -->
+      <div
+        class="mt-20 sm:mt-32 p-6 sm:p-12 bg-secondary text-secondary-content border border-primary/20 reveal"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+          <div>
+            <h3
+              data-i18n={propuestaValor.titleI18nKey}
+              class="text-3xl mb-6 text-brand-gold"
+            >
+              {propuestaValor.title}
+            </h3>
+            <p
+              data-i18n={propuestaValor.descI18nKey}
+              class="opacity-70 text-sm leading-relaxed mb-8"
+            >
+              {propuestaValor.description}
+            </p>
+            <ul
+              class="text-[10px] font-bold uppercase tracking-[0.2em] space-y-4 opacity-80"
+            >
+              {
+                propuestaValor.highlights.map((item) => (
+                  <li data-i18n={item.i18nKey}>{item.text}</li>
+                ))
+              }
+            </ul>
+          </div>
+          <div
+            class="hidden md:flex items-center justify-center border-l border-primary/10 pl-20"
+          >
+            <div class="text-center mb-4">
+              {propuestaValor.badgeText}
+              <div class="w-32 h-1 bg-brand-gold mb-4 mx-auto"></div>
+              <span
+                data-i18n={propuestaValor.badgeI18nKey}
+                class="text-xs tracking-[0.5em] font-bold uppercase"
+              >
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

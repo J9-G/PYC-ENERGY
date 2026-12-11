@@ -1,0 +1,79 @@
+---
+import { withBase } from "../../data/siteConfig";
+---
+
+<div class="contact-form-panel">
+  <h2 data-i18n="contact.form.title">Envíanos un mensaje</h2>
+  <br />
+  <form action="#" method="POST" class="form-grid">
+    <div class="form-group">
+      <label for="name" data-i18n="contact.form.name">Nombre completo *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Ej. Juan Pérez"
+        data-i18n-placeholder="contact.form.name.placeholder"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="phone" data-i18n="contact.form.phone">Teléfono</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        placeholder="Ej. 300 123 4567"
+        data-i18n-placeholder="contact.form.phone.placeholder"
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="email" data-i18n="contact.form.email">
+        Correo electrónico *
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="tucorreo@empresa.com"
+        data-i18n-placeholder="contact.form.email.placeholder"
+        required
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="message" data-i18n="contact.form.message">Mensaje *</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        placeholder="¿En qué te podemos ayudar?"
+        data-i18n-placeholder="contact.form.message.placeholder"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group full-width">
+      <label class="checkbox-label">
+        <input type="checkbox" required />
+        <span data-i18n-html="contact.form.privacy">
+          Acepto el <a href={withBase("/politica-de-datos")} target="_blank"
+            >tratamiento y política de datos</a
+          >. *
+        </span>
+      </label>
+    </div>
+
+    <div class="form-group full-width">
+      <button
+        type="submit"
+        class="submit-btn"
+        data-i18n="contact.form.submit"
+      >
+        Enviar Mensaje &rarr;
+      </button>
+    </div>
+  </form>
+</div>

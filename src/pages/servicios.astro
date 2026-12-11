@@ -1,0 +1,315 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { withBase } from "../data/siteConfig";
+import distributionImage from "../assets/trabajoAlturas.jpg";
+import solarImage from "../assets/paneles2.jpg";
+import maintenanceImage from "../assets/trabajoTablero.jpg";
+
+const services = [
+  {
+    number: "01",
+    categoryKey: "services.network.category",
+    category: "Redes de distribución",
+    titleKey: "services.network.title",
+    titleHtml: 'Redes de <span class="text-primary">distribución</span>',
+    image: distributionImage,
+    imageAltKey: "services.network.image-alt",
+    imageAlt: "Técnicos trabajando en una línea eléctrica aérea",
+    paragraphs: [
+      {
+        key: "services.network.p1",
+        text: "Diseñamos, construimos y adecuamos redes de distribución de media y baja tensión para conectar infraestructura con una operación confiable.",
+      },
+      {
+        key: "services.network.p2",
+        text: "Integramos montaje, modernización y atención técnica de redes, priorizando la seguridad y las especificaciones de cada proyecto.",
+      },
+    ],
+  },
+  {
+    number: "02",
+    categoryKey: "services.solar.category",
+    category: "Energía solar fotovoltaica",
+    titleKey: "services.solar.title",
+    titleHtml: "Energía <span class=\"text-primary\">solar</span>",
+    image: solarImage,
+    imageAltKey: "services.solar.image-alt",
+    imageAlt: "Paneles de un sistema de energía solar",
+    paragraphs: [
+      {
+        key: "services.solar.p1",
+        text: "Desarrollamos soluciones fotovoltaicas para proyectos comerciales e industriales: análisis, ingeniería, instalación e integración de equipos.",
+      },
+      {
+        key: "services.solar.p2",
+        text: "Cada sistema se plantea de acuerdo con las condiciones del sitio, el consumo y los objetivos de eficiencia del cliente.",
+      },
+    ],
+  },
+  {
+    number: "03",
+    categoryKey: "services.maintenance.category",
+    category: "Mantenimiento eléctrico",
+    titleKey: "services.maintenance.title",
+    titleHtml: 'Mantenimiento <span class="text-primary">eléctrico</span>',
+    image: maintenanceImage,
+    imageAltKey: "services.maintenance.image-alt",
+    imageAlt: "Técnico inspeccionando un tablero eléctrico",
+    paragraphs: [
+      {
+        key: "services.maintenance.p1",
+        text: "Realizamos montaje y mantenimiento de instalaciones eléctricas, tableros y equipos con personal especializado.",
+      },
+      {
+        key: "services.maintenance.p2",
+        text: "Las inspecciones y acciones preventivas ayudan a identificar riesgos y cuidar la seguridad y continuidad de las instalaciones.",
+      },
+    ],
+  },
+];
+
+const processSteps = [
+  {
+    number: "01",
+    titleKey: "services.process.step1.title",
+    title: "Diagnóstico",
+    descriptionKey: "services.process.step1.desc",
+    description: "Analizamos el alcance, las condiciones del sitio y las necesidades técnicas.",
+  },
+  {
+    number: "02",
+    titleKey: "services.process.step2.title",
+    title: "Ingeniería",
+    descriptionKey: "services.process.step2.desc",
+    description: "Definimos la solución, los recursos y los criterios de ejecución.",
+  },
+  {
+    number: "03",
+    titleKey: "services.process.step3.title",
+    title: "Ejecución",
+    descriptionKey: "services.process.step3.desc",
+    description: "Coordinamos la instalación o intervención con foco en seguridad y calidad.",
+  },
+  {
+    number: "04",
+    titleKey: "services.process.step4.title",
+    title: "Acompañamiento",
+    descriptionKey: "services.process.step4.desc",
+    description: "Verificamos resultados y brindamos soporte técnico.",
+  },
+];
+
+const commitments = [
+  {
+    number: "01",
+    titleKey: "services.commitment.safety.title",
+    title: "Seguridad como prioridad",
+    descriptionKey: "services.commitment.safety.desc",
+    description: "Planificación y ejecución atentas a los riesgos eléctricos.",
+  },
+  {
+    number: "02",
+    titleKey: "services.commitment.quality.title",
+    title: "Calidad técnica",
+    descriptionKey: "services.commitment.quality.desc",
+    description: "Soluciones alineadas con los requisitos de cada proyecto.",
+  },
+  {
+    number: "03",
+    titleKey: "services.commitment.continuity.title",
+    title: "Continuidad operativa",
+    descriptionKey: "services.commitment.continuity.desc",
+    description: "Trabajo orientado a mantener instalaciones confiables.",
+  },
+  {
+    number: "04",
+    titleKey: "services.commitment.sustainability.title",
+    title: "Sostenibilidad",
+    descriptionKey: "services.commitment.sustainability.desc",
+    description: "Integramos alternativas que contribuyen a la transición energética.",
+  },
+];
+---
+
+<Layout
+  title="Servicios"
+  description="Soluciones de ingeniería, redes eléctricas, energía solar y mantenimiento para proyectos energéticos."
+>
+  <Navbar />
+  <main>
+    <section class="relative overflow-hidden bg-secondary pt-24 pb-16 text-secondary-content sm:pt-32 sm:pb-24">
+      <div class="absolute inset-0">
+        <img
+          src={solarImage.src}
+          alt=""
+          class="h-full w-full object-cover opacity-30"
+          aria-hidden="true"
+        />
+        <div class="absolute inset-0 bg-secondary/75"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <span
+          data-i18n="services.label"
+          class="mb-6 block text-[10px] font-bold uppercase tracking-[0.5em] text-brand-gold"
+        >
+          Servicios
+        </span>
+        <h1
+          data-i18n-html="services.hero.title"
+          class="mb-6 text-4xl sm:mb-8 sm:text-6xl md:text-7xl"
+          set:html={'Energía que impulsa <span class="text-brand-gold">el desarrollo</span>'}
+        />
+        <div class="mx-auto mb-8 h-0.5 w-16 bg-brand-gold"></div>
+        <p
+          data-i18n="services.hero.subtitle"
+          class="mx-auto max-w-2xl text-base leading-relaxed text-secondary-content/85 sm:text-lg"
+        >
+          Ingeniería, infraestructura eléctrica y soluciones sostenibles para cada proyecto.
+        </p>
+        <a
+          href={withBase("/#contacto")}
+          data-i18n="services.hero.cta"
+          class="mt-8 inline-flex items-center justify-center border border-brand-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-gold transition-colors hover:bg-brand-gold hover:text-secondary"
+        >
+          Hablemos de tu proyecto
+        </a>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20" aria-labelledby="service-lines-title">
+      <div class="mx-auto max-w-6xl px-6 sm:px-8">
+        <div class="mx-auto mb-14 max-w-2xl text-center sm:mb-20">
+          <span
+            data-i18n="services.lines.label"
+            class="mb-3 block text-[10px] font-bold uppercase tracking-[0.35em] text-accent"
+          >
+            Nuestras capacidades
+          </span>
+          <h2
+            id="service-lines-title"
+            data-i18n-html="services.lines.title"
+            class="mb-4 text-3xl sm:text-4xl"
+            set:html={'Soluciones para cada <span class="text-primary">desafío energético</span>'}
+          />
+          <p
+            data-i18n="services.lines.subtitle"
+            class="text-sm leading-relaxed text-base-content/70 sm:text-base"
+          >
+            Integramos experiencia técnica y ejecución para acompañar proyectos de principio a fin.
+          </p>
+        </div>
+
+        {
+          services.map((service, index) => (
+            <article
+              class={`grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-16 ${index < services.length - 1 ? "mb-16 md:mb-24" : ""}`}
+            >
+              <div
+                class={`relative ${index % 2 === 0 ? "reveal-left md:order-1" : "reveal-right md:order-2"}`}
+              >
+                {index % 2 === 0 && (
+                  <div class="absolute -left-5 -top-5 -z-10 hidden h-24 w-24 border-2 border-primary/10 md:block" />
+                )}
+                <div class="relative mx-auto aspect-[4/3] w-full max-w-[440px] overflow-hidden bg-base-200 shadow-xl">
+                  <img
+                    src={service.image.src}
+                    alt={service.imageAlt}
+                    data-i18n-alt={service.imageAltKey}
+                    loading="lazy"
+                    class="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
+                <div class="absolute bottom-4 left-4 bg-secondary/95 px-3 py-2">
+                  <span
+                    data-i18n={service.categoryKey}
+                    class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-gold sm:text-xs"
+                  >
+                    {service.category}
+                  </span>
+                </div>
+              </div>
+
+              <div
+                class={`${index % 2 === 0 ? "reveal-right md:order-2" : "reveal-left md:order-1"}`}
+              >
+                <div class="mb-3 flex items-center gap-3">
+                  <span class="font-heading text-sm font-bold tracking-[0.2em] text-accent">
+                    {service.number}
+                  </span>
+                  <span class="h-px w-10 bg-primary/30"></span>
+                  <span
+                    data-i18n={service.categoryKey}
+                    class="text-[10px] font-bold uppercase tracking-[0.2em] text-base-content/60"
+                  >
+                    {service.category}
+                  </span>
+                </div>
+                <h3
+                  data-i18n-html={service.titleKey}
+                  class="mb-5 text-3xl sm:text-4xl md:text-[2.75rem]"
+                  set:html={service.titleHtml}
+                />
+                <div class="mb-6 h-0.5 w-12 bg-primary/30"></div>
+                <div class="space-y-4 text-sm leading-relaxed text-base-content/75 sm:text-base">
+                  {service.paragraphs.map((paragraph) => (
+                    <p data-i18n={paragraph.key}>{paragraph.text}</p>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="bg-secondary py-16 text-secondary-content sm:py-24">
+      <div class="mx-auto max-w-6xl px-6 sm:px-8">
+        <div class="mb-12 text-center sm:mb-16">
+          <span
+            data-i18n="services.commitment.label"
+            class="mb-4 block text-[10px] font-bold uppercase tracking-[0.5em] text-brand-gold"
+          >
+            Nuestro compromiso
+          </span>
+          <h2
+            data-i18n-html="services.commitment.title"
+            class="text-3xl sm:text-5xl"
+            set:html={'Energía con <span class="text-brand-gold">responsabilidad</span>'}
+          />
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+          {
+            commitments.map((item, index) => (
+              <div class={`reveal delay-${(index + 1) * 100} border-t border-brand-gold/35 pt-5`}>
+                <span class="mb-4 block font-heading text-3xl text-brand-gold">{item.number}</span>
+                <h3 data-i18n={item.titleKey} class="mb-3 text-lg font-bold">
+                  {item.title}
+                </h3>
+                <p data-i18n={item.descriptionKey} class="text-sm leading-relaxed text-secondary-content/75">
+                  {item.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-14 text-center sm:mt-20">
+          <p data-i18n="services.commitment.cta-text" class="mb-5 text-base sm:text-lg">
+            ¿Tienes un proyecto energético en mente?
+          </p>
+          <a
+            href={withBase("/#contacto")}
+            data-i18n="services.commitment.cta"
+            class="inline-flex items-center justify-center bg-brand-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-secondary transition-colors hover:bg-white"
+          >
+            Contacta a nuestro equipo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

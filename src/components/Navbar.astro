@@ -1,0 +1,136 @@
+---
+import DarkModeToggle from "./DarkModeToggle.astro";
+import LangToggle from "./LangToggle.astro";
+// CUSTOMIZE: Replace logo in src/assets/
+import logo from "../assets/logo-remove.png";
+import { siteConfig, withBase } from "../data/siteConfig";
+
+interface Props {
+  transparentOnTop?: boolean;
+}
+
+const { transparentOnTop = false } = Astro.props;
+---
+
+<header
+  class:list={[
+    "glass-nav",
+    {
+      "glass-nav--hero": transparentOnTop,
+      "is-transparent": transparentOnTop,
+    },
+  ]}
+>
+  <div
+    id="navbar-inner"
+    class:list={[
+      "max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300",
+      transparentOnTop ? "h-26 sm:h-26" : "h-20 sm:h-20",
+    ]}
+  >
+    <div class="flex items-center gap-4">
+      <a href={withBase("/")} class="flex items-center gap-3 group">
+        <img
+          id="navbar-logo"
+          src={logo.src}
+          alt={`${siteConfig.siteName} Logo`}
+          class:list={[
+            "object-contain transition-all duration-300 group-hover:scale-110",
+            transparentOnTop ? "w-62 h-62" : "w-32 h-20",
+          ]}
+        />
+      </a>
+    </div>
+
+    <nav
+      class="hidden md:flex items-center gap-8 text-xs font-bold uppercase ml-auto mr-8 tracking-widest"
+    >
+      {
+        siteConfig.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="hover:text-primary transition-colors"
+            data-i18n={link.i18nKey}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <LangToggle />
+      <DarkModeToggle />
+      
+      {/* Botón de Portal RMS añadido al lado de los toggles */}
+      <a
+        href={withBase("/portal")}
+        data-i18n="nav.portal"
+        class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-primary text-primary-content hover:brightness-110 text-xs font-bold uppercase tracking-widest shadow-md transition-all"
+      >
+        Portal P&C
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        aria-label="Menú de navegación"
+        data-i18n-aria-label="nav.menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        class="md:hidden p-2 hover:bg-base-200 transition-colors cursor-pointer"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-6 h-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><line x1="3" y1="12" x2="21" y2="12"></line><line
+            x1="3"
+            y1="6"
+            x2="21"
+            y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg
+        >
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    aria-hidden="true"
+    class="hidden md:hidden border-t border-base-content/10 bg-base-100/95 backdrop-blur-md"
+  >
+    <nav
+      class="flex flex-col py-4 px-4 sm:px-6 space-y-3 text-xs font-bold uppercase tracking-widest"
+    >
+      {
+        siteConfig.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="hover:text-primary transition-colors py-2"
+            data-i18n={link.i18nKey}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      {/* Botón de Portal RMS también integrado en el menú móvil */}
+      <a
+        href={withBase("/portal")}
+        data-i18n="nav.portal"
+        class="inline-flex items-center justify-center px-5 py-3 mt-2 rounded-lg bg-primary text-primary-content text-xs font-bold uppercase tracking-widest text-center"
+      >
+        Portal P&C
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import "../scripts/navbar-scroll";
+  import "../scripts/mobile-menu";
+</script>

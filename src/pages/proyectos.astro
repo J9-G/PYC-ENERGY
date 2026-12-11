@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import Gallery from "../components/Gallery.astro";
+import heroImage from "../assets/paneles2.jpg";
+import { withBase } from "../data/siteConfig";
+---
+
+<Layout
+  title="Proyectos"
+  description="Conoce proyectos de ingeniería eléctrica, infraestructura energética y soluciones sostenibles de P&C Energy."
+>
+  <Navbar />
+  <main>
+    <section class="relative overflow-hidden bg-secondary pt-14 pb-16 text-secondary-content sm:pt-27 sm:pb-24">
+      <div class="absolute inset-0">
+        <img
+          src={heroImage.src}
+          alt=""
+          class="h-full w-full object-cover opacity-30"
+          aria-hidden="true"
+        />
+        <div class="absolute inset-0 bg-secondary/75"></div>
+      </div>
+      <div class="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <span
+          data-i18n="galeri.label"
+          class="mb-6 block text-[10px] font-bold uppercase tracking-[0.5em] text-brand-gold"
+        >
+          Proyectos
+        </span>
+        <h1
+          data-i18n-html="galeri.title"
+          class="mb-6 text-4xl sm:mb-8 sm:text-6xl md:text-7xl"
+        >
+          Galería de <span class="text-brand-gold">Proyectos</span>
+        </h1>
+        <div class="mx-auto mb-8 h-0.5 w-16 bg-brand-gold"></div>
+        <p
+          data-i18n="galeri.desc"
+          class="mx-auto max-w-3xl text-base leading-relaxed text-secondary-content/85 sm:text-lg"
+        >
+          Gestión integral de operaciones: desde la proyección y planificación hasta la ejecución del proyecto.
+        </p>
+        <a
+          href={withBase("/#contacto")}
+          data-i18n="services.hero.cta"
+          class="mt-8 inline-flex items-center justify-center border border-brand-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-gold transition-colors hover:bg-brand-gold hover:text-secondary"
+        >
+          Cotiza tu proyecto
+        </a>
+      </div>
+    </section>
+
+    <section class="bg-base-200 py-16 sm:py-20">
+      <div class="reveal-scale">
+        <Gallery />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

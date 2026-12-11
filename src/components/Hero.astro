@@ -1,0 +1,78 @@
+---
+// CUSTOMIZE: Replace hero image and logo in src/assets/
+import heroImage from "../assets/fondoAntenas2.jpg";
+import { heroData } from "../data/content";
+import { withBase } from "../data/siteConfig";
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#06066471] py-24 px-4 sm:px-6">
+  {/* Imagen de fondo con opacidad y zoom sutil */}
+  <div class="absolute inset-0 z-0">
+    <img
+      src={heroImage.src}
+      alt="Infraestructura energética"
+      data-i18n-alt="hero.image-alt"
+      class="w-full h-full object-cover opacity-70 brightness-75 scale-105 transition-transform duration-1000"
+      loading="eager"
+    />
+    {/* Degradado radial y lineal profesional para contraste total */}
+    <div class="absolute inset-0 bg-gradient-to-t from-[#060058] via-[#010052]/20 to-transparent"></div>
+  </div>
+
+  {/* Contenido principal del Hero */}
+  <div class="relative z-10 max-w-5xl mx-auto w-full text-center flex flex-col items-center space-y-8 translate-y-10 sm:translate-y-12 animate-[fadeIn_0.8s_ease-out]">
+    
+    
+
+    {/* Títulos Principales */}
+    <div class="space-y-4 max-w-3xl">
+      <h1 data-i18n="hero.title" class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1]">
+        {heroData.heading}
+      </h1>
+      <p data-i18n="hero.subtitle" class="text-lg sm:text-xl md:text-2xl font-medium text-brand-gold">
+        {heroData.subtitle}
+      </p>
+    </div>
+
+    {/* Descripción ampliada corporativa */}
+    <p data-i18n="hero.desc" class="text-base md:text-lg text-white/85 max-w-2xl leading-relaxed">
+      Somos una empresa líder en el mercado energético en Colombia, comprometida con el desarrollo sostenible, la eficiencia operativa y la transición energética del país.
+    </p>
+
+    {/* Botones de Acción / CTA */}
+    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto pt-2">
+      <a
+        href={withBase(heroData.cta1Href)}
+        data-i18n="hero.cta1"
+        class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-brand-gold text-[#010052] font-extrabold text-xs uppercase tracking-widest shadow-[0_10px_25px_rgba(242,201,76,0.3)] hover:brightness-110 active:scale-95 transition-all"
+      >
+        {heroData.cta1Label}
+      </a>
+
+      <a
+        href={withBase(heroData.cta2Href)}
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 backdrop-blur-md text-white hover:border-brand-gold text-xs uppercase tracking-widest font-bold transition-all"
+      >
+        <span data-i18n="hero.cta2">{heroData.cta2Label}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
